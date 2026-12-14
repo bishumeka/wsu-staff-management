@@ -24,6 +24,14 @@ public final class SessionManager {
         return currentUser != null;
     }
 
+    public static boolean isAdmin() {
+        return currentUser != null && currentUser.isAdmin();
+    }
+
+    public static String getCurrentUsername() {
+        return currentUser != null ? currentUser.getUsername() : "Guest";
+    }
+
     public static void logout() {
         currentUser = null;
     }

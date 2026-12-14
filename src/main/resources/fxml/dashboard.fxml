@@ -1,2 +1,132 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TODO (Phase 4): Build the Main Dashboard screen layout here -->
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="edu.wsu.hr.controller.DashboardController">
+
+    <!-- Top MenuBar + Application Banner -->
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="File">
+                    <MenuItem text="Dashboard Home" onAction="#openDashboard"/>
+                    <MenuItem text="Staff Information Report" onAction="#openReports"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Logout" onAction="#handleLogout"/>
+                    <MenuItem text="Exit Application" onAction="#handleExit"/>
+                </Menu>
+                <Menu text="HR Modules">
+                    <MenuItem text="Staff Management" onAction="#openStaff"/>
+                    <MenuItem text="Departments" onAction="#openDepartments"/>
+                    <MenuItem text="Positions &amp; Salary Grades" onAction="#openPositions"/>
+                    <MenuItem text="Leave Requests" onAction="#openLeaves"/>
+                    <MenuItem fx:id="menuUsers" text="User Accounts (Admin)" onAction="#openUsers"/>
+                </Menu>
+                <Menu text="Help">
+                    <MenuItem text="About System" onAction="#handleAbout"/>
+                </Menu>
+            </MenuBar>
+
+            <HBox alignment="CENTER_LEFT" spacing="14" styleClass="top-header">
+                <VBox spacing="2">
+                    <Label text="WSU Staff Management (HR) System" styleClass="header-title"/>
+                    <Label text="Wolaita Sodo University • Human Resource Administration" styleClass="header-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblUserBadge" text="User: admin (ADMIN)" styleClass="user-badge"/>
+                <Button text="Logout" onAction="#handleLogout" styleClass="btn-logout"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Left Sidebar Navigation -->
+    <left>
+        <VBox spacing="6" styleClass="sidebar">
+            <Label text="NAVIGATION" styleClass="sidebar-section-label"/>
+            <Button text="Dashboard" onAction="#openDashboard" styleClass="nav-button, nav-button-active"/>
+            <Button text="Staff Management" onAction="#openStaff" styleClass="nav-button"/>
+            <Button text="Departments" onAction="#openDepartments" styleClass="nav-button"/>
+            <Button text="Positions" onAction="#openPositions" styleClass="nav-button"/>
+            <Button text="Leave Requests" onAction="#openLeaves" styleClass="nav-button"/>
+            <Button text="Reports &amp; CSV Export" onAction="#openReports" styleClass="nav-button"/>
+            <Separator style="-fx-opacity: 0.25;"/>
+            <Button fx:id="btnUsersNav" text="User Accounts (Admin)" onAction="#openUsers" styleClass="nav-button"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Exit System" onAction="#handleExit" styleClass="nav-button"/>
+        </VBox>
+    </left>
+
+    <!-- Center Dashboard Overview -->
+    <center>
+        <VBox spacing="20">
+            <padding>
+                <Insets top="24" right="26" bottom="24" left="26"/>
+            </padding>
+
+            <VBox spacing="4">
+                <Label fx:id="lblWelcome" text="Welcome back!" styleClass="page-title"/>
+                <Label fx:id="lblRoleInfo" text="Role permissions summary" style="-fx-text-fill: #475569;"/>
+            </VBox>
+
+            <!-- Live MySQL KPI Cards -->
+            <HBox spacing="16">
+                <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="stat-card, stat-card-blue">
+                    <Label text="TOTAL STAFF" styleClass="stat-label"/>
+                    <Label fx:id="lblTotalStaff" text="0" styleClass="stat-value"/>
+                    <Label text="Registered employees in MySQL" style="-fx-text-fill: #64748B; -fx-font-size: 11.5px;"/>
+                </VBox>
+
+                <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="stat-card, stat-card-green">
+                    <Label text="ACTIVE STAFF" styleClass="stat-label"/>
+                    <Label fx:id="lblActiveStaff" text="0" styleClass="stat-value"/>
+                    <Label text="Currently on active duty" style="-fx-text-fill: #64748B; -fx-font-size: 11.5px;"/>
+                </VBox>
+
+                <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="stat-card, stat-card-amber">
+                    <Label text="ON LEAVE" styleClass="stat-label"/>
+                    <Label fx:id="lblOnLeaveStaff" text="0" styleClass="stat-value"/>
+                    <Label text="Approved leave status" style="-fx-text-fill: #64748B; -fx-font-size: 11.5px;"/>
+                </VBox>
+
+                <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="stat-card, stat-card-purple">
+                    <Label text="PENDING LEAVES" styleClass="stat-label"/>
+                    <Label fx:id="lblPendingLeaves" text="0" styleClass="stat-value"/>
+                    <Label text="Awaiting HR approval" style="-fx-text-fill: #64748B; -fx-font-size: 11.5px;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Quick Actions & Role Summary -->
+            <VBox spacing="12" styleClass="card">
+                <Label text="Quick Actions &amp; Role Access Summary" styleClass="section-title"/>
+                <Label fx:id="lblPermissionsDetail" wrapText="true" style="-fx-text-fill: #334155;"/>
+                <HBox spacing="12">
+                    <Button text="Manage Staff Records" onAction="#openStaff" styleClass="btn-primary"/>
+                    <Button text="Review / Submit Leave" onAction="#openLeaves" styleClass="btn-success"/>
+                    <Button text="Generate CSV Report" onAction="#openReports" styleClass="btn-secondary"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- Bottom Status Bar -->
+    <bottom>
+        <HBox styleClass="footer-bar">
+            <Label text="Wolaita Sodo University • Department of Computer Science • Java Programming (CoSc3053) — Group 7"
+                   style="-fx-text-fill: #475569; -fx-font-size: 11.5px;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
