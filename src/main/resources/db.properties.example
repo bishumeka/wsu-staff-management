@@ -1,0 +1,5 @@
+# Copy this file to db.properties (in the same folder) and enter your local MySQL credentials.
+# Never commit db.properties with a real password to GitHub.
+db.url=jdbc:mysql://127.0.0.1:3306/wsu_hr_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Africa/Addis_Ababa
+db.username=root
+db.password=YOUR_MYSQL_PASSWORD
