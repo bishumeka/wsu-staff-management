@@ -9,11 +9,12 @@ import java.io.IOException;
 import java.net.URL;
 
 /**
- * Utility for loading FXML views and applying the shared CSS stylesheet.
+ * Utility for loading FXML views while preserving the user's window size and maximized state.
  */
 public final class SceneSwitcher {
 
     private static Stage primaryStage;
+    private static boolean onLoginScreen = true;
 
     private SceneSwitcher() {
     }
@@ -32,20 +33,46 @@ public final class SceneSwitcher {
             if (fxmlUrl == null) {
                 throw new IOException("FXML file not found: /fxml/" + fxmlFileName);
             }
-            Parent root = FXMLLoader.load(fxmlUrl);
-            Scene scene = new Scene(root, width, height);
 
-            URL cssUrl = SceneSwitcher.class.getResource("/css/style.css");
-            if (cssUrl != null) {
-                scene.getStylesheets().add(cssUrl.toExternalForm());
+            Parent root = FXMLLoader.load(fxmlUrl);
+            boolean isLogin = "login.fxml".equalsIgnoreCase(fxmlFileName);
+
+            if (isLogin) {
+                if (primaryStage.isMaximized()) {
+                    primaryStage.setMaximized(false);
+                }
+                primaryStage.setMinWidth(860);
+                primaryStage.setMinHeight(540);
+                applyNewScene(root, width, height);
+                primaryStage.centerOnScreen();
+                onLoginScreen = true;
+            } else if (onLoginScreen || primaryStage.getScene() == null) {
+                // Entering the main workspace from Login: set initial workspace size once
+                primaryStage.setMinWidth(1080);
+                primaryStage.setMinHeight(660);
+                applyNewScene(root, width, height);
+                primaryStage.centerOnScreen();
+                onLoginScreen = false;
+            } else {
+                // Navigating inside the workspace: swap root only so maximized/custom size stays fixed
+                primaryStage.getScene().setRoot(root);
             }
 
             primaryStage.setTitle(title);
-            primaryStage.setScene(scene);
-            primaryStage.centerOnScreen();
-            primaryStage.show();
+            if (!primaryStage.isShowing()) {
+                primaryStage.show();
+            }
         } catch (IOException e) {
             AlertUtil.showError("Navigation Error", "Unable to load screen: " + fxmlFileName + "\n" + e.getMessage());
         }
+    }
+
+    private static void applyNewScene(Parent root, double width, double height) {
+        Scene scene = new Scene(root, width, height);
+        URL cssUrl = SceneSwitcher.class.getResource("/css/style.css");
+        if (cssUrl != null) {
+            scene.getStylesheets().add(cssUrl.toExternalForm());
+        }
+        primaryStage.setScene(scene);
     }
 }
