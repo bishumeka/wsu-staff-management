@@ -1,2 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TODO (Phase 4): Build the Staff Information Report screen layout here -->
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="edu.wsu.hr.controller.ReportController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="top-header">
+            <Button text="← Dashboard" onAction="#backToDashboard" styleClass="btn-secondary"/>
+            <VBox spacing="2">
+                <Label text="Staff Information Report &amp; Export" styleClass="header-title"/>
+                <Label text="Filter university staff records and export formatted CSV or plain-text reports" styleClass="header-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblUserBadge" text="User" styleClass="user-badge"/>
+            <Button text="Logout" onAction="#handleLogout" styleClass="btn-logout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="14">
+            <padding>
+                <Insets top="16" right="18" bottom="16" left="18"/>
+            </padding>
+
+            <!-- Filter & Export Toolbar -->
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card">
+                <Label text="Department:" styleClass="field-label"/>
+                <ComboBox fx:id="cmbDepartment" prefWidth="200"/>
+
+                <Label text="Status:" styleClass="field-label"/>
+                <ComboBox fx:id="cmbStatus" prefWidth="130"/>
+
+                <TextField fx:id="txtKeyword" promptText="Keyword (name/code)..." onAction="#handleFilter" prefWidth="190"/>
+
+                <Button text="Apply Filter" onAction="#handleFilter" styleClass="btn-primary"/>
+                <Button text="Reset" onAction="#handleReset" styleClass="btn-secondary"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="Export CSV (.csv)" onAction="#handleExportCsv" styleClass="btn-success"/>
+                <Button text="Export Text (.txt)" onAction="#handleExportTxt" styleClass="btn-warning"/>
+            </HBox>
+
+            <!-- Report Preview Table -->
+            <VBox spacing="10" styleClass="card" VBox.vgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="20">
+                    <Label text="Staff Information Report Preview" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblRecordCount" text="Total Staff: 0" style="-fx-font-weight: bold; -fx-text-fill: #1E3A5F;"/>
+                    <Label fx:id="lblTotalPayroll" text="Total Monthly Payroll: 0.00 ETB" style="-fx-font-weight: bold; -fx-text-fill: #15803D;"/>
+                </HBox>
+
+                <TableView fx:id="tblReport" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colCode" text="Emp Code" prefWidth="105"/>
+                        <TableColumn fx:id="colName" text="Full Name" prefWidth="150"/>
+                        <TableColumn fx:id="colGender" text="Gender" prefWidth="75"/>
+                        <TableColumn fx:id="colEmail" text="Email" prefWidth="185"/>
+                        <TableColumn fx:id="colDept" text="Department" prefWidth="150"/>
+                        <TableColumn fx:id="colPos" text="Position" prefWidth="140"/>
+                        <TableColumn fx:id="colHireDate" text="Hire Date" prefWidth="95"/>
+                        <TableColumn fx:id="colSalary" text="Salary (ETB)" prefWidth="105"/>
+                        <TableColumn fx:id="colStatus" text="Status" prefWidth="90"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No staff records match the selected report filters."/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+
+</BorderPane>
