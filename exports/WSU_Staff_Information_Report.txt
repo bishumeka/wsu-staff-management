@@ -1,0 +1,13 @@
+==========================================================================================================
+  WOLAITA SODO UNIVERSITY — STAFF INFORMATION REPORT (GROUP 7)
+  Generated At: 2026-12-18 13:53:34 | By: admin | Filter: Department=All Departments, Status=ALL
+==========================================================================================================
+Emp Code      Full Name              Gender   Department             Position             Salary       Status    
+----------------------------------------------------------------------------------------------------------
+WSU-STF-001   Dawit Bekele           MALE     Human Resources        HR Officer           17500.00     ACTIVE    
+WSU-STF-002   Selam Tadesse          FEMALE   Computer Science       Lecturer             19000.00     ACTIVE    
+WSU-STF-003   Bereket Alemu          MALE     Software Engineering   Assistant Professor  25000.00     ON_LEAVE  
+WSU-STF-004   Hanna Girma            FEMALE   Computer Science       Lab Assistant        13000.00     ACTIVE    
+WSU-STF-005   Yonas Mulugeta         MALE     Information Technology System Administrator 21000.00     ACTIVE    
+----------------------------------------------------------------------------------------------------------
+Total Staff: 5   |   Total Monthly Payroll: 95500.00 ETB
