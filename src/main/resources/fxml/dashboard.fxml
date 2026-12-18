@@ -9,13 +9,17 @@
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.SeparatorMenuItem?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="edu.wsu.hr.controller.DashboardController">
+            fx:controller="edu.wsu.hr.controller.DashboardController"
+            minWidth="960" minHeight="620">
 
     <!-- Top MenuBar + Application Banner -->
     <top>
@@ -41,11 +45,10 @@
             </MenuBar>
 
             <HBox alignment="CENTER_LEFT" spacing="14" styleClass="top-header">
-                <VBox spacing="2">
-                    <Label text="WSU Staff Management (HR) System" styleClass="header-title"/>
-                    <Label text="Wolaita Sodo University • Human Resource Administration" styleClass="header-subtitle"/>
+                <VBox spacing="2" minWidth="0" HBox.hgrow="ALWAYS">
+                    <Label text="WSU Staff Management (HR) System" styleClass="header-title" wrapText="true"/>
+                    <Label text="Wolaita Sodo University • Human Resource Administration" styleClass="header-subtitle" wrapText="true"/>
                 </VBox>
-                <Region HBox.hgrow="ALWAYS"/>
                 <Label fx:id="lblUserBadge" text="User: admin (ADMIN)" styleClass="user-badge"/>
                 <Button text="Logout" onAction="#handleLogout" styleClass="btn-logout"/>
             </HBox>
@@ -71,51 +74,60 @@
 
     <!-- Center Dashboard Overview -->
     <center>
-        <VBox spacing="20">
+        <VBox spacing="20" minWidth="0">
             <padding>
                 <Insets top="24" right="26" bottom="24" left="26"/>
             </padding>
 
-            <VBox spacing="4">
-                <Label fx:id="lblWelcome" text="Welcome back!" styleClass="page-title"/>
-                <Label fx:id="lblRoleInfo" text="Role permissions summary" style="-fx-text-fill: #475569;"/>
+            <VBox spacing="4" minWidth="0">
+                <Label fx:id="lblWelcome" text="Welcome back!" styleClass="page-title" wrapText="true"/>
+                <Label fx:id="lblRoleInfo" text="Role permissions summary" wrapText="true" style="-fx-text-fill: #475569;"/>
             </VBox>
 
-            <!-- Live MySQL KPI Cards -->
-            <HBox spacing="16">
-                <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="stat-card, stat-card-blue">
+            <!-- Live MySQL KPI Cards (2x2 responsive grid) -->
+            <GridPane hgap="16" vgap="16">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50" minWidth="0"/>
+                    <ColumnConstraints percentWidth="50" minWidth="0"/>
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints vgrow="SOMETIMES"/>
+                    <RowConstraints vgrow="SOMETIMES"/>
+                </rowConstraints>
+
+                <VBox spacing="6" minWidth="0" styleClass="stat-card, stat-card-blue" GridPane.rowIndex="0" GridPane.columnIndex="0">
                     <Label text="TOTAL STAFF" styleClass="stat-label"/>
                     <Label fx:id="lblTotalStaff" text="0" styleClass="stat-value"/>
-                    <Label text="Registered employees in MySQL" style="-fx-text-fill: #64748B; -fx-font-size: 11.5px;"/>
+                    <Label text="Registered employees in MySQL" wrapText="true" style="-fx-text-fill: #64748B; -fx-font-size: 11.5px;"/>
                 </VBox>
 
-                <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="stat-card, stat-card-green">
+                <VBox spacing="6" minWidth="0" styleClass="stat-card, stat-card-green" GridPane.rowIndex="0" GridPane.columnIndex="1">
                     <Label text="ACTIVE STAFF" styleClass="stat-label"/>
                     <Label fx:id="lblActiveStaff" text="0" styleClass="stat-value"/>
-                    <Label text="Currently on active duty" style="-fx-text-fill: #64748B; -fx-font-size: 11.5px;"/>
+                    <Label text="Currently on active duty" wrapText="true" style="-fx-text-fill: #64748B; -fx-font-size: 11.5px;"/>
                 </VBox>
 
-                <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="stat-card, stat-card-amber">
+                <VBox spacing="6" minWidth="0" styleClass="stat-card, stat-card-amber" GridPane.rowIndex="1" GridPane.columnIndex="0">
                     <Label text="ON LEAVE" styleClass="stat-label"/>
                     <Label fx:id="lblOnLeaveStaff" text="0" styleClass="stat-value"/>
-                    <Label text="Approved leave status" style="-fx-text-fill: #64748B; -fx-font-size: 11.5px;"/>
+                    <Label text="Approved leave status" wrapText="true" style="-fx-text-fill: #64748B; -fx-font-size: 11.5px;"/>
                 </VBox>
 
-                <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="stat-card, stat-card-purple">
+                <VBox spacing="6" minWidth="0" styleClass="stat-card, stat-card-purple" GridPane.rowIndex="1" GridPane.columnIndex="1">
                     <Label text="PENDING LEAVES" styleClass="stat-label"/>
                     <Label fx:id="lblPendingLeaves" text="0" styleClass="stat-value"/>
-                    <Label text="Awaiting HR approval" style="-fx-text-fill: #64748B; -fx-font-size: 11.5px;"/>
+                    <Label text="Awaiting HR approval" wrapText="true" style="-fx-text-fill: #64748B; -fx-font-size: 11.5px;"/>
                 </VBox>
-            </HBox>
+            </GridPane>
 
             <!-- Quick Actions & Role Summary -->
-            <VBox spacing="12" styleClass="card">
-                <Label text="Quick Actions &amp; Role Access Summary" styleClass="section-title"/>
+            <VBox spacing="12" minWidth="0" styleClass="card">
+                <Label text="Quick Actions &amp; Role Access Summary" styleClass="section-title" wrapText="true"/>
                 <Label fx:id="lblPermissionsDetail" wrapText="true" style="-fx-text-fill: #334155;"/>
                 <HBox spacing="12">
-                    <Button text="Manage Staff Records" onAction="#openStaff" styleClass="btn-primary"/>
-                    <Button text="Review / Submit Leave" onAction="#openLeaves" styleClass="btn-success"/>
-                    <Button text="Generate CSV Report" onAction="#openReports" styleClass="btn-secondary"/>
+                    <Button text="Manage Staff Records" onAction="#openStaff" styleClass="btn-primary" wrapText="true"/>
+                    <Button text="Review / Submit Leave" onAction="#openLeaves" styleClass="btn-success" wrapText="true"/>
+                    <Button text="Generate CSV Report" onAction="#openReports" styleClass="btn-secondary" wrapText="true"/>
                 </HBox>
             </VBox>
         </VBox>
@@ -125,7 +137,7 @@
     <bottom>
         <HBox styleClass="footer-bar">
             <Label text="Wolaita Sodo University • Department of Computer Science • Java Programming (CoSc3053) — Group 7"
-                   style="-fx-text-fill: #475569; -fx-font-size: 11.5px;"/>
+                   wrapText="true" style="-fx-text-fill: #475569; -fx-font-size: 11.5px;"/>
         </HBox>
     </bottom>
 

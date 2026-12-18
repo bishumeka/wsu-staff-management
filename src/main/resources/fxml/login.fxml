@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
@@ -14,57 +15,60 @@
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="edu.wsu.hr.controller.LoginController"
-            styleClass="login-root">
+            styleClass="login-root"
+            minWidth="860" minHeight="540">
 
     <!-- Left University Branding Panel -->
     <left>
-        <VBox spacing="16" prefWidth="410" styleClass="login-brand-panel">
-            <Label text="WOLAITA SODO UNIVERSITY" styleClass="brand-university"/>
+        <VBox spacing="16" prefWidth="335" minWidth="270" maxWidth="360" styleClass="login-brand-panel">
+            <Label text="WOLAITA SODO UNIVERSITY" styleClass="brand-university" wrapText="true"/>
             <Label text="Staff Management&#10;(HR) System" styleClass="brand-title" wrapText="true"/>
             <Label text="Centralized academic and administrative staff records, department &amp; position assignments, leave approvals, and payroll reporting."
                    styleClass="brand-subtitle" wrapText="true"/>
             <Region VBox.vgrow="ALWAYS"/>
             <VBox spacing="8">
-                <Label text="Department of Computer Science • CoSc3053" styleClass="brand-subtitle"/>
-                <Label text="Group 7 — JavaFX, JDBC &amp; MySQL" styleClass="brand-badge"/>
+                <Label text="Department of Computer Science • CoSc3053" styleClass="brand-subtitle" wrapText="true"/>
+                <Label text="Group 7 — JavaFX, JDBC &amp; MySQL" styleClass="brand-badge" wrapText="true"/>
             </VBox>
         </VBox>
     </left>
 
     <!-- Right Sign-In Form -->
     <center>
-        <VBox alignment="CENTER">
-            <padding>
-                <Insets top="30" right="45" bottom="30" left="45"/>
-            </padding>
-            <VBox spacing="14" maxWidth="390" styleClass="login-form-card">
-                <Label text="System Sign In" styleClass="page-title"/>
-                <Label text="Enter your assigned university HR credentials." style="-fx-text-fill: #64748B;"/>
-                <Separator/>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="form-scroll">
+            <VBox alignment="CENTER" minWidth="0">
+                <padding>
+                    <Insets top="28" right="36" bottom="28" left="36"/>
+                </padding>
+                <VBox spacing="14" maxWidth="400" minWidth="280" styleClass="login-form-card">
+                    <Label text="System Sign In" styleClass="page-title" wrapText="true"/>
+                    <Label text="Enter your assigned university HR credentials." wrapText="true" style="-fx-text-fill: #64748B;"/>
+                    <Separator/>
 
-                <VBox spacing="5">
-                    <Label text="Username" styleClass="field-label"/>
-                    <TextField fx:id="txtUsername" promptText="e.g., admin or staff1"/>
+                    <VBox spacing="5">
+                        <Label text="Username" styleClass="field-label"/>
+                        <TextField fx:id="txtUsername" promptText="e.g., admin or staff1" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Password" styleClass="field-label"/>
+                        <PasswordField fx:id="txtPassword" promptText="Enter your password" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <Label fx:id="lblStatus" text="Ready to authenticate." style="-fx-text-fill: #64748B; -fx-font-size: 12px;" wrapText="true"/>
+
+                    <HBox spacing="10">
+                        <Button fx:id="btnLogin" text="Login" defaultButton="true" onAction="#handleLogin"
+                                styleClass="btn-primary" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Button text="Clear" onAction="#handleClear" styleClass="btn-secondary"/>
+                    </HBox>
+
+                    <Separator/>
+                    <Label text="Demo Accounts:  admin / admin123  |  staff1 / staff123"
+                           wrapText="true" style="-fx-text-fill: #475569; -fx-font-size: 11.5px;"/>
                 </VBox>
-
-                <VBox spacing="5">
-                    <Label text="Password" styleClass="field-label"/>
-                    <PasswordField fx:id="txtPassword" promptText="Enter your password"/>
-                </VBox>
-
-                <Label fx:id="lblStatus" text="Ready to authenticate." style="-fx-text-fill: #64748B; -fx-font-size: 12px;" wrapText="true"/>
-
-                <HBox spacing="10">
-                    <Button fx:id="btnLogin" text="Login" defaultButton="true" onAction="#handleLogin"
-                            styleClass="btn-primary" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                    <Button text="Clear" onAction="#handleClear" styleClass="btn-secondary"/>
-                </HBox>
-
-                <Separator/>
-                <Label text="Demo Accounts:  admin / admin123  |  staff1 / staff123"
-                       style="-fx-text-fill: #475569; -fx-font-size: 11.5px;"/>
             </VBox>
-        </VBox>
+        </ScrollPane>
     </center>
 
 </BorderPane>

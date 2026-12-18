@@ -1,4 +1,4 @@
-/* TODO (Phase 4): Add JavaFX C/* ============================================================
+/* ============================================================
    WSU Staff Management (HR) System — Shared JavaFX Theme
    ============================================================ */
 
@@ -9,6 +9,11 @@
     -fx-text-fill: #1F2937;
 }
 
+.form-scroll {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
 /* ---------- Login Screen ---------- */
 .login-root {
     -fx-background-color: #EEF2F6;
@@ -16,7 +21,7 @@
 
 .login-brand-panel {
     -fx-background-color: linear-gradient(to bottom right, #16324F, #1E4E79);
-    -fx-padding: 40;
+    -fx-padding: 36;
 }
 
 .brand-university {
@@ -47,7 +52,7 @@
 
 .login-form-card {
     -fx-background-color: #FFFFFF;
-    -fx-padding: 36 40 36 40;
+    -fx-padding: 32 36 32 36;
     -fx-background-radius: 10;
     -fx-border-color: #D8E0EA;
     -fx-border-radius: 10;
@@ -117,6 +122,7 @@
     -fx-background-color: #1B3B5C;
     -fx-padding: 16 12 16 12;
     -fx-pref-width: 215;
+    -fx-min-width: 200;
 }
 
 .sidebar-section-label {
@@ -176,6 +182,7 @@
     -fx-border-color: #DCE3EC;
     -fx-border-radius: 8;
     -fx-border-width: 1 1 1 4;
+    -fx-min-width: 0;
 }
 
 .stat-card-blue   { -fx-border-color: #DCE3EC #DCE3EC #DCE3EC #2563EB; }
@@ -214,65 +221,59 @@
     -fx-border-color: #2563EB;
 }
 
-.btn-primary {
-    -fx-background-color: #1E4E79;
-    -fx-text-fill: #FFFFFF;
+.btn-primary, .btn-success, .btn-warning, .btn-danger, .btn-secondary, .btn-logout {
     -fx-font-weight: bold;
-    -fx-padding: 8 16 8 16;
     -fx-background-radius: 6;
     -fx-cursor: hand;
 }
+
+.btn-primary {
+    -fx-background-color: #1E4E79;
+    -fx-text-fill: #FFFFFF;
+    -fx-padding: 8 16 8 16;
+}
 .btn-primary:hover { -fx-background-color: #16324F; }
+.btn-primary:pressed { -fx-background-color: #0F243A; }
 
 .btn-success {
     -fx-background-color: #15803D;
     -fx-text-fill: #FFFFFF;
-    -fx-font-weight: bold;
     -fx-padding: 8 16 8 16;
-    -fx-background-radius: 6;
-    -fx-cursor: hand;
 }
 .btn-success:hover { -fx-background-color: #166534; }
+.btn-success:pressed { -fx-background-color: #14532D; }
 
 .btn-warning {
     -fx-background-color: #B45309;
     -fx-text-fill: #FFFFFF;
-    -fx-font-weight: bold;
     -fx-padding: 8 16 8 16;
-    -fx-background-radius: 6;
-    -fx-cursor: hand;
 }
 .btn-warning:hover { -fx-background-color: #92400E; }
+.btn-warning:pressed { -fx-background-color: #78350F; }
 
 .btn-danger {
     -fx-background-color: #B91C1C;
     -fx-text-fill: #FFFFFF;
-    -fx-font-weight: bold;
     -fx-padding: 8 16 8 16;
-    -fx-background-radius: 6;
-    -fx-cursor: hand;
 }
 .btn-danger:hover { -fx-background-color: #991B1B; }
+.btn-danger:pressed { -fx-background-color: #7F1D1D; }
 
 .btn-secondary {
     -fx-background-color: #E2E8F0;
     -fx-text-fill: #1E293B;
-    -fx-font-weight: bold;
     -fx-padding: 8 16 8 16;
-    -fx-background-radius: 6;
-    -fx-cursor: hand;
 }
 .btn-secondary:hover { -fx-background-color: #CBD5E1; }
+.btn-secondary:pressed { -fx-background-color: #94A3B8; }
 
 .btn-logout {
     -fx-background-color: #DC2626;
     -fx-text-fill: #FFFFFF;
-    -fx-font-weight: bold;
     -fx-padding: 6 14 6 14;
-    -fx-background-radius: 6;
-    -fx-cursor: hand;
 }
 .btn-logout:hover { -fx-background-color: #B91C1C; }
+.btn-logout:pressed { -fx-background-color: #991B1B; }
 
 /* ---------- TableView ---------- */
 .table-view {
@@ -300,6 +301,10 @@
     -fx-background-color: #F8FAFC;
 }
 
+.table-row-cell:hover {
+    -fx-background-color: #EFF6FF;
+}
+
 .table-row-cell:selected {
     -fx-background-color: #DBEAFE;
     -fx-text-fill: #0F172A;
@@ -311,4 +316,4 @@
     -fx-padding: 7 20 7 20;
     -fx-border-color: #CBD5E1;
     -fx-border-width: 1 0 0 0;
-}SS theme and component styles here */
+}
