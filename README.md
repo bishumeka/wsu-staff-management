@@ -27,17 +27,6 @@ A desktop application for managing academic and administrative staff records at 
 | Approve / reject leave | ✅ | ❌ |
 | Manage user accounts | ✅ | ❌ |
 
-## Screenshots
-
-<!-- Add your own screenshots to a docs/screenshots/ folder and link them here. -->
-| Login | Dashboard |
-|---|---|
-| ![Login](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/dashboard.png) |
-
-| Staff Management | Leave Requests |
-|---|---|
-| ![Staff](docs/screenshots/staff.png) | ![Leaves](docs/screenshots/leaves.png) |
-
 ## Requirements
 
 - JDK **21**
